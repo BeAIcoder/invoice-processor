@@ -1,0 +1,71 @@
+extraction:
+  address_keywords:
+    - 茶溪
+    - 商业街
+    - 购物中心
+    - 广场
+    - 大厦
+    - 园区
+    - 金湾
+    - 示例北路
+    - 示例路
+  remarks_category_rules:
+    - keywords: ["活动"]
+      category: "场地服务费"
+    - keywords: ["场地"]
+      category: "场地服务费"
+  address_force_mapping:
+    示例路: "金湾"
+  province_abbreviations: "云贵川渝桂琼粤赣闽浙沪苏皖鄂湘豫冀鲁晋陕甘宁蒙辽吉黑新藏青台港澳"
+  # 金额模式支持负号（冲红发票金额为负数）
+  amount_patterns:
+    - "金额[：:]\\s*(-?\\s*[0-9,]+\\.?\\d*)"
+    - "Amount[：:]\\s*(-?\\s*[0-9,]+\\.?\\d*)"
+    - "价税合计.*?￥?\\s*(-?\\s*[0-9,]+\\.?\\d*)"
+    - "价税合计.*?(-?\\d+\\.\\d{2})"
+    - "价税合计[：:]\\s*￥?\\s*(-?\\s*[0-9,]+\\.?\\d*)"
+    - "合计[：:]\\s*￥?\\s*(-?\\s*[0-9,]+\\.?\\d*)"
+    - "价税合计大写.*?小写\\s*(-?\\s*[0-9,]+\\.?\\d*)"
+    - "价税合计（大写）.*?（小写）\\s*¥(-?\\s*[0-9,]+\\.?\\d*)"
+  tax_amount_patterns:
+    - "税额[：:]\\s*￥?¥?(-?\\s*[0-9,]+\\.?\\d*)"
+    - "合计.*?税额[：:]\\s*￥?¥?(-?\\s*[0-9,]+\\.?\\d*)"
+  tax_rate_patterns:
+    - "税率[：:]\\s*([0-9]+\\.?\\d*)%?"
+    - "税率[：:]\\s*(\\d+)%"
+  default_tax_rate: "0.06"
+  red_invoice_keywords:
+    - "冲红"
+    - "红字"
+    - "负数"
+
+filename:
+  buyer_name_max_length: 15
+  brand_name_max_length: 10
+  filename_max_length: 100
+  buyer_name_truncate_length: 8
+  brand_name_truncate_length: 8
+  buyer_name_fallback_truncate: 10
+  project_name_max_length: 30
+
+# 文件操作模式：copy=复制（保留原件，默认）, move=移动（直接移走原件）
+file_operation:
+  mode: "copy"
+
+gui:
+  window_size: "700x500"
+  window_title: "数电发票PDF处理工具 - 重构版"
+
+defaults:
+  unknown_company: "未知公司"
+  unknown_project: "未知项目"
+  unknown_amount: "0.00"
+  unknown_type: "未知"
+  unknown_number: "未知"
+
+logging:
+  level: "INFO"
+  log_dir: "logs"
+  max_bytes: 10485760
+  backup_count: 5
+  format: "%(asctime)s [%(levelname)s] [%(name)s] %(message)s"

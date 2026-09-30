@@ -1,0 +1,40 @@
+# ── 业务数据（真实发票 PDF / 清单 Excel / 压缩包，绝不入 git）──
+*.pdf
+*.xlsx
+*.xls
+*.zip
+*.pyz
+
+# ── 构建与运行产物 ──
+build/
+dist/
+logs/
+*.log
+*.spec
+*.exe
+*.dll
+*.gz
+
+# ── Python ──
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# ── AI 工具元数据 ──
+.mimosa/
+.workbuddy/
+.codebuddy/
+.arts/
+.zcode/
+.codeartsdoer/
+
+# ── IDE / 系统 ──
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
