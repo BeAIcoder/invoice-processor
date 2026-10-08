@@ -13,11 +13,33 @@ logger = logging.getLogger(__name__)
 
 
 class ConfigManager:
+    #: 本机真实业务配置文件名（不入库；存在时覆盖内置默认与主配置）
+    LOCAL_CONFIG_NAMES = ('config.local.yaml', 'config.local.yml')
+
     def __init__(self, config_path: Optional[str] = None):
         self._config = self._load_default_config()
         if config_path and os.path.exists(config_path):
             self._load_from_file(config_path)
+        # 本机真实业务配置（config.local.yaml，.gitignore 排除）：覆盖内置示例默认。
+        # 单元测试设 INVOICE_CONFIG_EXAMPLE=1 强制示例值，避免依赖本机文件。
+        if os.getenv('INVOICE_CONFIG_EXAMPLE', '').strip().lower() not in ('1', 'true', 'yes'):
+            for p in self._local_config_candidates(config_path):
+                if os.path.exists(p):
+                    self._load_from_file(p)
+                    break
         self._validate_config(self._config)
+
+    @classmethod
+    def _local_config_candidates(cls, config_path: Optional[str]) -> list:
+        """config.local.yaml 候选位置（主配置同目录 / 项目根 / 当前目录）。"""
+        cands = []
+        if config_path:
+            d = os.path.dirname(os.path.abspath(config_path))
+            cands += [os.path.join(d, n) for n in cls.LOCAL_CONFIG_NAMES]
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # invoice_processor/
+        cands += [os.path.join(root, n) for n in cls.LOCAL_CONFIG_NAMES]
+        cands += [os.path.join(os.getcwd(), n) for n in cls.LOCAL_CONFIG_NAMES]
+        return cands
 
     def _load_default_config(self) -> Dict:
         return {
