@@ -21,7 +21,7 @@
 
 ### 1. 改进PDF处理模块
 
-修改了[pdf_processor.py](file:///example/%E5%8F%91%E7%A5%A8%E6%89%B9%E9%87%8F%E9%87%8D%E5%91%BD%E5%90%8D%E5%A2%9E%E5%8A%A0%E9%A1%B9%E7%9B%AE/invoice_processor/pdf_processor.py)文件中的购买方名称提取逻辑：
+修改了[pdf_processor.py](pdf_processor.py)文件中的购买方名称提取逻辑：
 
 - 新增专门针对真实发票格式的正则表达式模式
 - 优化文本清理和验证逻辑
@@ -46,9 +46,9 @@ buyer_patterns = [
 
 通过多个测试脚本验证了改进后的功能：
 
-- [test_buyer_extraction_real.py](file:///example/%E5%8F%91%E7%A5%A8%E6%89%B9%E9%87%8F%E9%87%8D%E5%91%BD%E5%90%8D%E5%A2%9E%E5%8A%A0%E9%A1%B9%E7%9B%AE/invoice_processor/test_buyer_extraction_real.py) - 专门测试真实发票购方名称提取
-- [test_complete_real_processing.py](file:///example/%E5%8F%91%E7%A5%A8%E6%89%B9%E9%87%8F%E9%87%8D%E5%91%BD%E5%90%8D%E5%A2%9E%E5%8A%A0%E9%A1%B9%E7%9B%AE/invoice_processor/test_complete_real_processing.py) - 完整的真实发票处理测试
-- [final_integration_real_test.py](file:///example/%E5%8F%91%E7%A5%A8%E6%89%B9%E9%87%8F%E9%87%8D%E5%91%BD%E5%90%8D%E5%A2%9E%E5%8A%A0%E9%A1%B9%E7%9B%AE/invoice_processor/final_integration_real_test.py) - 最终集成测试
+- [test_buyer_extraction_real.py](test_buyer_extraction_real.py) - 专门测试真实发票购方名称提取
+- [test_complete_real_processing.py](test_complete_real_processing.py) - 完整的真实发票处理测试
+- [final_integration_real_test.py](final_integration_real_test.py) - 最终集成测试
 
 ### 2. 测试结果
 
@@ -97,7 +97,7 @@ buyer_patterns = [
 
 1. **适用范围**：本系统适用于格式类似的数电发票PDF文件
 2. **格式要求**：发票PDF需为可编辑文本格式，不支持扫描版
-3. **扩展性**：如遇到其他格式的发票，可调整[pdf_processor.py](file:///example/%E5%8F%91%E7%A5%A8%E6%89%B9%E9%87%8F%E9%87%8D%E5%91%BD%E5%90%8D%E5%A2%9E%E5%8A%A0%E9%A1%B9%E7%9B%AE/invoice_processor/pdf_processor.py)中的正则表达式模式
+3. **扩展性**：如遇到其他格式的发票，可调整[pdf_processor.py](pdf_processor.py)中的正则表达式模式
 4. **维护建议**：定期更新正则表达式以适应发票格式变化
 
 ## 结论

@@ -20,6 +20,7 @@ from src.file_handler import FileHandler
 from src.models import InvoiceInfo, ProcessingResult
 from src.pdf_processor import PDFInvoiceProcessor
 from src.utils import AMOUNT_NUMBER_FORMAT
+from pathlib import Path
 
 
 def _make_info(**kwargs):
@@ -62,12 +63,12 @@ def test_get_all_pdfs_excludes_output_dir():
 
         # 输入目录放 1 个 PDF
         src_pdf = os.path.join(input_dir, "real.pdf")
-        with open(src_pdf, "wb") as f:
+        with Path(src_pdf).open("wb") as f:
             f.write(b"%PDF-1.4")
 
         # 输出目录也放 1 个 PDF（模拟已处理的文件）
         out_pdf = os.path.join(output_dir, "processed.pdf")
-        with open(out_pdf, "wb") as f:
+        with Path(out_pdf).open("wb") as f:
             f.write(b"%PDF-1.4")
 
         # 不排除时应该扫到 2 个
@@ -87,7 +88,7 @@ def test_get_all_pdfs_no_exclude_dir():
 
     with tempfile.TemporaryDirectory() as tmpdir:
         pdf = os.path.join(tmpdir, "test.pdf")
-        with open(pdf, "wb") as f:
+        with Path(pdf).open("wb") as f:
             f.write(b"%PDF-1.4")
 
         result = processor.get_all_pdfs(tmpdir)
@@ -157,7 +158,7 @@ def test_file_operation_mode_move():
 
     with tempfile.TemporaryDirectory() as tmpdir:
         original = os.path.join(tmpdir, "original.pdf")
-        with open(original, "wb") as f:
+        with Path(original).open("wb") as f:
             f.write(b"%PDF-1.4 fake")
 
         info = _make_info()
@@ -180,7 +181,7 @@ def test_file_operation_mode_move_removes_original():
 
     with tempfile.TemporaryDirectory() as tmpdir:
         original = os.path.join(tmpdir, "original.pdf")
-        with open(original, "wb") as f:
+        with Path(original).open("wb") as f:
             f.write(b"%PDF-1.4 fake content")
 
         info = _make_info()

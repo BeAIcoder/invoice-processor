@@ -15,6 +15,7 @@ import zipfile
 from src.config_manager import ConfigManager
 from src.file_handler import FileHandler
 from src.models import InvoiceInfo
+from pathlib import Path
 
 
 def _make_invoice_info(**kwargs):
@@ -40,7 +41,7 @@ def test_zip_uses_posix_separator():
         # 准备一个 PDF 文件
         pdf_name = "测试发票.pdf"
         pdf_path = os.path.join(tmpdir, pdf_name)
-        with open(pdf_path, "wb") as f:
+        with Path(pdf_path).open("wb") as f:
             f.write(b"%PDF-1.4 fake content")
 
         info = _make_invoice_info()
@@ -73,7 +74,7 @@ def test_rename_invoice_file_basic():
     with tempfile.TemporaryDirectory() as tmpdir:
         original_name = "original.pdf"
         original_path = os.path.join(tmpdir, original_name)
-        with open(original_path, "wb") as f:
+        with Path(original_path).open("wb") as f:
             f.write(b"%PDF-1.4 fake content")
 
         info = _make_invoice_info()
@@ -96,7 +97,7 @@ def test_classify_invoices_groups_by_project():
         pdf1 = os.path.join(tmpdir, "a.pdf")
         pdf2 = os.path.join(tmpdir, "b.pdf")
         for p in (pdf1, pdf2):
-            with open(p, "wb") as f:
+            with Path(p).open("wb") as f:
                 f.write(b"%PDF-1.4")
 
         info1 = _make_invoice_info(project_name="项目A")

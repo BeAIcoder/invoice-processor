@@ -14,6 +14,7 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from pdf_processor import PDFInvoiceProcessor
 from file_handler import FileHandler
 from excel_generator import ExcelGenerator
+from pathlib import Path
 
 def create_mock_pdf_files():
     """创建模拟的PDF文件内容"""
@@ -59,10 +60,10 @@ def create_mock_pdf_files():
     rongcheng_file = os.path.join(test_dir, "rongcheng_invoice.txt")
     changyuan_file = os.path.join(test_dir, "changyuan_invoice.txt")
     
-    with open(rongcheng_file, "w", encoding="utf-8") as f:
+    with Path(rongcheng_file).open("w", encoding="utf-8") as f:
         f.write(rongcheng_content)
     
-    with open(changyuan_file, "w", encoding="utf-8") as f:
+    with Path(changyuan_file).open("w", encoding="utf-8") as f:
         f.write(changyuan_content)
     
     return test_dir

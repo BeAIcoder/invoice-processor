@@ -11,7 +11,7 @@
 
 ### 1. 冲红发票识别优化
 
-在[pdf_processor.py](file:///example/%E5%8F%91%E7%A5%A8%E6%89%B9%E9%87%8F%E9%87%8D%E5%91%BD%E5%90%8D%E5%A2%9E%E5%8A%A0%E9%A1%B9%E7%9B%AE/invoice_processor/pdf_processor.py)中优化了冲红发票识别逻辑：
+在[pdf_processor.py](pdf_processor.py)中优化了冲红发票识别逻辑：
 
 ```python
 # 检查是否为冲红发票
@@ -35,7 +35,7 @@ if re.search(r'-\d+\.?\d*', text):
 
 ### 2. 冲红发票匹配算法优化
 
-在[file_handler.py](file:///example/%E5%8F%91%E7%A5%A8%E6%89%B9%E9%87%8F%E9%87%8D%E5%91%BD%E5%90%8D%E5%A2%9E%E5%8A%A0%E9%A1%B9%E7%9B%AE/invoice_processor/file_handler.py)中改进了冲红发票与正数发票的匹配算法：
+在[file_handler.py](file_handler.py)中改进了冲红发票与正数发票的匹配算法：
 
 ```python
 # 创建一个字典来快速查找普通发票（按购方名称和金额）
@@ -82,15 +82,15 @@ for red_item in red_invoices:
 
 创建了多个测试脚本来验证改进后的功能：
 
-1. **基础关联性测试** ([test_red_invoice_association.py](file:///example/%E5%8F%91%E7%A5%A8%E6%89%B9%E9%87%8F%E9%87%8D%E5%91%BD%E5%90%8D%E5%A2%9E%E5%8A%A0%E9%A1%B9%E7%9B%AE/invoice_processor/test_red_invoice_association.py))
+1. **基础关联性测试** ([test_red_invoice_association.py](test_red_invoice_association.py))
    - 验证基本的冲红发票与正数发票匹配逻辑
    - 测试结果：通过
 
-2. **高级匹配测试** ([test_advanced_red_invoice_matching.py](file:///example/%E5%8F%91%E7%A5%A8%E6%89%B9%E9%87%8F%E9%87%8D%E5%91%BD%E5%90%8D%E5%A2%9E%E5%8A%A0%E9%A1%B9%E7%9B%AE/invoice_processor/test_advanced_red_invoice_matching.py))
+2. **高级匹配测试** ([test_advanced_red_invoice_matching.py](test_advanced_red_invoice_matching.py))
    - 验证复杂场景下的匹配逻辑
    - 测试结果：通过
 
-3. **完整流程测试** ([test_complete_red_invoice_process.py](file:///example/%E5%8F%91%E7%A5%A8%E6%89%B9%E9%87%8F%E9%87%8D%E5%91%BD%E5%90%8D%E5%A2%9E%E5%8A%A0%E9%A1%B9%E7%9B%AE/invoice_processor/test_complete_red_invoice_process.py))
+3. **完整流程测试** ([test_complete_red_invoice_process.py](test_complete_red_invoice_process.py))
    - 验证从识别到整理的完整处理流程
    - 测试结果：通过
 

@@ -16,6 +16,7 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from pdf_processor import PDFInvoiceProcessor, InvoiceInfo
 from file_handler import FileHandler
 from excel_generator import ExcelGenerator
+from pathlib import Path
 
 
 class TestInvoiceProcessor(unittest.TestCase):
@@ -47,7 +48,7 @@ class TestInvoiceProcessor(unittest.TestCase):
         test_files = ["test1.pdf", "test2.pdf", "test.txt", "test3.pdf"]
         for filename in test_files:
             filepath = os.path.join(self.test_dir, filename)
-            with open(filepath, "w") as f:
+            with Path(filepath).open("w") as f:
                 f.write("test")
         
         # 测试获取PDF文件
@@ -56,7 +57,7 @@ class TestInvoiceProcessor(unittest.TestCase):
         
         # 测试单个文件
         single_pdf = os.path.join(self.test_dir, "single.pdf")
-        with open(single_pdf, "w") as f:
+        with Path(single_pdf).open("w") as f:
             f.write("test")
         single_result = self.processor.get_all_pdfs(single_pdf)
         self.assertEqual(len(single_result), 1)

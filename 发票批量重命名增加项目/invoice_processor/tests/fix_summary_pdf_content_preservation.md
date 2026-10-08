@@ -11,7 +11,7 @@
 3. 当处理真实PDF文件时，应该使用复制而非移动操作来保持原始文件不变
 
 ## 解决方案
-修改了文件处理模块([file_handler.py](file:///example/%E5%8F%91%E7%A5%A8%E6%89%B9%E9%87%8F%E9%87%8D%E5%91%BD%E5%90%8D%E5%A2%9E%E5%8A%A0%E9%A1%B9%E7%9B%AE/invoice_processor/file_handler.py))中的文件重命名逻辑：
+修改了文件处理模块([file_handler.py](file_handler.py))中的文件重命名逻辑：
 
 ### 主要修改点
 1. 将`os.rename()`替换为`shutil.copy2()`，确保在重命名时复制文件而非移动文件
@@ -46,7 +46,7 @@ except Exception as e:
 通过真实PDF文件处理测试验证修复效果：
 
 ### 测试过程
-1. 使用[create_test_pdf.py](file:///example/%E5%8F%91%E7%A5%A8%E6%89%B9%E9%87%8F%E9%87%8D%E5%91%BD%E5%90%8D%E5%A2%9E%E5%8A%A0%E9%A1%B9%E7%9B%AE/invoice_processor/create_test_pdf.py)创建真实的PDF测试文件
+1. 使用[create_test_pdf.py](create_test_pdf.py)创建真实的PDF测试文件
 2. 运行处理流程，包括信息提取、分类、重命名、移动、生成清单和ZIP包
 3. 验证处理前后文件大小是否一致
 

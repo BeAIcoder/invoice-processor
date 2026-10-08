@@ -4,7 +4,7 @@
 根据用户需求，简化发票文件名格式，去掉发票号码后缀部分，使文件名更加简洁明了。
 
 ## 实现方案
-修改文件处理模块([file_handler.py](file:///example/%E5%8F%91%E7%A5%A8%E6%89%B9%E9%87%8F%E9%87%8D%E5%91%BD%E5%90%8D%E5%A2%9E%E5%8A%A0%E9%A1%B9%E7%9B%AE/invoice_processor/file_handler.py))中的文件重命名逻辑，简化文件名格式。
+修改文件处理模块([file_handler.py](file_handler.py))中的文件重命名逻辑，简化文件名格式。
 
 ### 修改前的文件名格式
 ```
